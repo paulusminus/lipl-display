@@ -4,10 +4,10 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-futures-util = { workspace = true }
-parse-lines = { workspace = true }
-lipl-display-common = { workspace = true }
-tracing = { workspace = true }
-tracing-subscriber = { workspace = true, features = ["env-filter"] }
-xilem = { workspace = true }
-serde_json.workspace = true
+futures-util = "0.3.34"
+parse-lines = "0.2.1"
+lipl-display-common = "0.4.8"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+xilem = "0.5.0"
+serde_json = "1.0.154"

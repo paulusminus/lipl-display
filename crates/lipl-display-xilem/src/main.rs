@@ -1,13 +1,10 @@
 use futures_util::TryStreamExt;
-use lipl_display_common::{Command, HandleMessage, LiplScreen, Message};
+use lipl_display_common::{Command, LiplScreen, Message};
 use std::str;
 use std::time::Duration;
 use xilem::core::{MessageProxy, fork};
-use xilem::style::{Background, Style};
-use xilem::view::{
-    Axis, CrossAxisAlignment, GridExt, GridParams, MainAxisAlignment, flex, grid, label, sized_box,
-    task,
-};
+use xilem::style::Style;
+use xilem::view::{GridExt, GridTrackSize, grid, label, repeat_tracks, sized_box, task};
 use xilem::{Color, EventLoop, WidgetView, WindowOptions, Xilem, tokio};
 
 const APP_TITLE: &str = "Lipl Display";
@@ -40,33 +37,23 @@ impl LiplScreenExt for LiplScreen {
 }
 
 fn display(screen: &mut LiplScreen) -> impl WidgetView<LiplScreen> + use<> {
-    sized_box(grid(
-        (
-            flex(
-                Axis::Horizontal,
-                label(screen.text.clone())
-                    .text_size(screen.font_size)
-                    .font("Roboto")
-                    .color(screen.fg_color()),
-            )
-            .direction(Axis::Horizontal)
-            .main_axis_alignment(MainAxisAlignment::Center)
-            .cross_axis_alignment(CrossAxisAlignment::Center)
-            .grid_item(GridParams::new(0, 0, 1, 11)),
-            flex(
-                Axis::Horizontal,
-                label(screen.status.as_str())
-                    .text_size(screen.font_size)
-                    .color(screen.fg_color()),
-            )
-            .direction(Axis::Horizontal)
-            .main_axis_alignment(MainAxisAlignment::Center)
-            .grid_pos(0, 11),
-        ),
-        1,
-        12,
-    ))
-    .background(Background::Color(screen.bg_color()))
+    sized_box(
+        grid((
+            label(screen.text.as_str())
+                .text_size(screen.font_size)
+                .font("Roboto")
+                .color(screen.fg_color())
+                .grid_pos(0, 0),
+            label(screen.status.as_str())
+                .text_size(screen.font_size)
+                .font("Roboto")
+                .color(screen.fg_color())
+                .grid_pos(0, 1),
+        ))
+        .columns(repeat_tracks(1, GridTrackSize::FRACTION))
+        .rows(repeat_tracks(2, GridTrackSize::FRACTION)),
+    )
+    .background_color(screen.bg_color())
 }
 
 async fn background_task(proxy: MessageProxy<Message>) {
@@ -97,27 +84,47 @@ async fn background_task(proxy: MessageProxy<Message>) {
     }
 }
 
-fn on_message_received(screen: &mut LiplScreen, message: Message) {
-    let handled = {
-        if let Message::Command(command) = &message {
-            if *command == Command::Wait {
-                screen.text = String::default();
-                screen.status = WAIT_MESSAGE.into();
-                true
-            } else {
-                false
-            }
-        } else {
-            false
-        }
-    };
-    if !handled {
-        screen.handle_message(message);
-    }
-}
+// fn on_message_received(screen: &mut LiplScreen, message: Message) {
+//     let handled = {
+//         if let Message::Command(command) = &message {
+//             if *command == Command::Wait {
+//                 screen.text = String::default();
+//                 screen.status = WAIT_MESSAGE.into();
+//                 true
+//             } else {
+//                 false
+//             }
+//         } else {
+//             false
+//         }
+//     };
+//     if !handled {
+//         screen.handle_message(message);
+//     }
+// }
 
 fn app_logic(screen: &mut LiplScreen) -> impl WidgetView<LiplScreen> + use<> {
-    fork(display(screen), task(background_task, on_message_received))
+    fork(
+        display(screen),
+        task(
+            |proxy: MessageProxy<Message>, _: &mut LiplScreen| background_task(proxy),
+            |lipl_screen, message| match message {
+                Message::Part(part) => {
+                    lipl_screen.text = part;
+                }
+                Message::Status(status) => lipl_screen.status = status,
+                Message::Command(command) => match command {
+                    Command::Dark => {}
+                    Command::Light => {}
+                    Command::Increase => {}
+                    Command::Decrease => {}
+                    Command::Wait => {}
+                    Command::Exit => {}
+                    Command::Poweroff => {}
+                },
+            },
+        ),
+    )
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
