@@ -22,5 +22,5 @@ jobs:
         run: cargo fmt --all -- --check
       # - name: clippy freya version
       #   run: cargo clippy --no-deps -p lipl-display-freya -- -D warnings
-      - name: build freya version
-        run: cargo build --release -p lipl-display-freya
+      - name: build egui version
+        run: cargo build --release -p lipl-display-egui
