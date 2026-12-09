@@ -30,7 +30,6 @@ codegen-units = 1
 
 [workspace.dependencies]
 anyhow = "1.0.102"
-async-channel = "2.5.0"
 bluer = { version = "0.17.4", features = ["bluetoothd"]}
 dbus = "0.9.11"
 derive_builder = "0.20.2"
@@ -41,12 +40,6 @@ eframe = { version = "0.38.0", default-features = false, features = [
 env_logger = "0.11.10"
 futures = "0.3.32"
 futures-util = "0.3.32"
-gpui = { git = "https://github.com/zed-industries/zed", tag = "v1.31.0", default-features = false, features = [
-    "wayland",
-    "font-kit",
-] }
-gpui_linux = { git = "https://github.com/zed-industries/zed", tag = "v1.31.0", default-features = false, features = ["wayland"] }
-gpui_tokio = { git = "https://github.com/zed-industries/zed", tag = "v1.31.0", default-features = false }
 lipl-display-common = { version = "0.4.6", path = "crates/lipl-display-common" }
 lipl-gatt-bluer = { version = "0.4.6", path = "crates/lipl-gatt-bluer" }
 log = "0.4.29"
