@@ -1,7 +1,6 @@
 [workspace]
 members = [
     "crates/lipl-display-common",
-    "crates/lipl-display-egui",
     "crates/lipl-gatt-bluer",
     "crates/lipl-gatt-bluer-cli",
     "crates/lipl-gatt-zbus",
@@ -29,18 +28,12 @@ opt-level = "z"
 codegen-units = 1
 
 [workspace.dependencies]
-anyhow = "1.0.105"
 bluer = { version = "0.17.4", features = ["bluetoothd"]}
 dbus = "0.9.12"
 derive_builder = "0.20.2"
-eframe = { version = "0.38.0", default-features = false, features = [
-  "glow",
-  "wayland",
-]}
 env_logger = "0.11.13"
 futures = "0.3.34"
 futures-util = "0.3.34"
-lipl-display-common = { version = "0.4.6", path = "crates/lipl-display-common" }
 lipl-gatt-bluer = { version = "0.4.6", path = "crates/lipl-gatt-bluer" }
 log = "0.4.35"
 login-poweroff-reboot = { version = "0.4.6", path = "crates/login-poweroff-reboot" }
@@ -49,7 +42,7 @@ serde = "1.0.230"
 serde_json = "1.0.157"
 strum = { version = "0.28.0", features = ["derive"] }
 thiserror = "2.0.21"
-tokio = "1.54.1"
+tokio = "1.54.2"
 tokio-stream = "0.1.19"
 tracing = "0.1.44"
 tracing-subscriber = "0.3.23"

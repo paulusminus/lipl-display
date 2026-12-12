@@ -12,7 +12,7 @@ version.workspace = true
 bluer = { workspace = true }
 futures-util = { workspace = true }
 # futures-channel = { workspace = true }
-lipl-display-common = { workspace = true }
+lipl-display-common = "0.4.8"
 pin-project = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["rt", "sync"] }
